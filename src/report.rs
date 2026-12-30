@@ -8,12 +8,18 @@ pub fn mask(secret: &str) -> String {
     format!("{visible}{}", "*".repeat(hidden))
 }
 
+/// Path as shown to the user: forward slashes, no leading `./`.
+fn display(path: &std::path::Path) -> String {
+    let s = path.to_string_lossy().replace('\\', "/");
+    s.strip_prefix("./").unwrap_or(&s).to_string()
+}
+
 pub fn text(findings: &[Finding], show: bool) -> String {
     findings
         .iter()
         .map(|f| {
             let value = if show { f.text.clone() } else { mask(&f.text) };
-            format!("{}:{}:{}  {:<20} {}\n", f.path.display(), f.line, f.column, f.rule, value)
+            format!("{}:{}:{}  {:<20} {}\n", display(&f.path), f.line, f.column, f.rule, value)
         })
         .collect()
 }
@@ -25,7 +31,7 @@ pub fn json(findings: &[Finding], show: bool) -> String {
             let value = if show { f.text.clone() } else { mask(&f.text) };
             format!(
                 r#"{{"path":{},"line":{},"column":{},"rule":{},"match":{}}}"#,
-                quote(&f.path.to_string_lossy().replace('\\', "/")),
+                quote(&display(&f.path)),
                 f.line,
                 f.column,
                 quote(f.rule),
