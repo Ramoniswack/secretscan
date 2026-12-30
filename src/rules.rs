@@ -56,6 +56,12 @@ pub fn scan_line(rules: &[Rule], line: &str) -> Vec<Hit> {
             }
         }
     }
+    for (col, value) in crate::entropy::generic_secrets(line) {
+        let (start, end) = (col - 1, col - 1 + value.len());
+        if !hits.iter().any(|(s, e, _)| start < *e && *s < end) {
+            hits.push((start, end, Hit { rule: "generic-secret", column: col, text: value }));
+        }
+    }
     hits.sort_by_key(|(s, _, _)| *s);
     hits.into_iter().map(|(_, _, h)| h).collect()
 }

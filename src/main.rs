@@ -1,3 +1,4 @@
+mod entropy;
 mod rules;
 mod scan;
 mod walk;
