@@ -63,7 +63,7 @@ mod tests {
 
     #[test]
     fn flags_random_password() {
-        let line = r#"db_password = "Tq8#vL2!pZr9@Kw4""#;
+        let line = r#"db_password = "Tq8#vL2!pZr9@Kw4""#; // secretscan:ignore
         assert_eq!(generic_secrets(line).len(), 1);
     }
 
