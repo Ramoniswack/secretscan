@@ -1,0 +1,13 @@
+[package]
+name = "secretscan"
+version = "0.1.0"
+edition = "2021"
+description = "Catch leaked API keys, tokens and private keys before they are pushed"
+license = "MIT"
+
+[dependencies]
+regex = "1"
+
+[profile.release]
+lto = true
+strip = true
